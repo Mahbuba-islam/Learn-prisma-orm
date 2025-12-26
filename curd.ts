@@ -25,14 +25,32 @@ async function run(){
 
     //creted profile
 
-    const createProfile = await prisma.profile.create({
-        data:{
-            bio:"software enginerr",
-            userId:1
+    // const createProfile = await prisma.profile.create({
+    //     data:{
+    //         bio:"software enginerr",
+    //         userId:1
+    //     }
+    // })
+
+    // console.log('createdProfile', createProfile);
+
+
+
+    // retrive all user
+    const users = await prisma.user.findMany({
+        // include:{
+        //     posts:true,
+        //     profile:true
+        // }
+        select : {
+            id : true,
+            name:true,
+            email:true,
+            posts: true,
+            profile:true
         }
     })
-
-    console.log('createdProfile', createProfile);
+    console.dir(users, {depth:Infinity});
 }
 
 run()
